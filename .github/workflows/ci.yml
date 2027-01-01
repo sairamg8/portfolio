@@ -1,0 +1,64 @@
+name: CI
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: test -s dist/BUILD_ID
+
+  publish:
+    name: Publish verified release
+    if: github.event_name == 'push' && github.repository == 'sairamg8/portfolio' && github.ref == 'refs/heads/master'
+    needs: [build]
+    concurrency: publish-default
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+      statuses: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: bash .github/release-plan.sh "$(jq -r .version package.json)"
+      - name: Publish only the tested branch tip
+        if: steps.plan.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/commits/$GITHUB_SHA/status" | jq -e '.total_count == 0 or .state == "success"' >/dev/null
+          gh api "$repo/commits/$GITHUB_SHA/check-runs?per_page=100" | jq -e '
+            .total_count == (.check_runs | length) and all(.check_runs[];
+              .name == "Publish verified release" or .conclusion == "success" or .conclusion == "skipped")' >/dev/null
+          test "$(gh api "$repo/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes --title "$TAG"
