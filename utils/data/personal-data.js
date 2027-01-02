@@ -2,20 +2,20 @@
 export const personalData = {
   name: "Sairam Gudiputi",
   profile: "/Sairam_Gudiputi.webp",
-  designation: "UI Software Engineer",
+  designation: "Frontend Engineer",
   siteUrl: "https://itsairam.netlify.app",
   // Hero, under the headline.
   tagline:
-    "7+ years building fast, accessible React, Next.js and TypeScript frontends for NatWest Group, Philips, Pfizer and Ingram Micro.",
+    "8+ years building React, Next.js, and TypeScript applications for banking, healthcare, and e-commerce.",
   // About section, one entry per paragraph.
   about: [
-    "I'm a product-focused UI Software Engineer with 7+ years of experience building high-performance web applications across fintech, healthcare and e-commerce, for clients including NatWest Group, Philips, Pfizer and Ingram Micro. I currently work on the payments journey of NatWest's consumer banking platform.",
-    "My core stack is React, Next.js and TypeScript, with Redux Toolkit, Context API and React Hook Form for state and forms, Node.js and Express on the server, and Material UI, Tailwind CSS, Ant Design or Shadcn for UI. I test with Jest, React Testing Library and Cypress.",
-    "I care about performance and quality: I cut load times by 40% on Philips' Next.js and Contentful platform, improved perceived responsiveness by 70% on an AI-powered RFP tool, and kept 10,000+ row audit trails smooth with virtualization, while building WCAG 2.1 compliant UI.",
+    "Frontend engineer with 8+ years of experience building React, Next.js, and TypeScript applications for banking, healthcare, and e-commerce, across clients including NatWest Group, Philips, Pfizer, and Ingram Micro.",
+    "At NatWest Group, I built the bulk salary payments feature for UK businesses with fellow engineers—now live and handling up to 25,000 records with parallel batched API calls, resilient Axios retries, and virtualized lists—alongside WCAG 2.1 payment flows tested with the NVDA screen reader.",
+    "For Philips Healthcare, I led the end-to-end build of an AI-powered RFP platform—bringing LCP under 1 second, improving perceived responsiveness by 70%, and virtualizing 10,000+ row audit trails—and led a Next.js 14 and Contentful revamp that made pages load 40% faster. Outside client work, I build ClearCV, an open-source browser résumé builder backed by 6,000+ automated tests.",
   ],
   // Meta description for search results and link previews (keep it under ~160 characters).
   description:
-    "UI Software Engineer with 7+ years building fast React, Next.js and TypeScript frontends for NatWest Group, Philips, Pfizer and Ingram Micro.",
+    "Frontend Engineer with 8+ years building fast, accessible React, Next.js, and TypeScript apps for NatWest Group, Philips, Pfizer, and Ingram Micro.",
   email: "sairamgudiputi8@gmail.com",
   phone: "+91 8519819953",
   address: "Bangalore, India",

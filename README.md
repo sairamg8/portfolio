@@ -1,6 +1,6 @@
 # Sairam Gudiputi – Portfolio
 
-Personal portfolio of Sairam Gudiputi, UI Software Engineer. Live at **https://itsairam.netlify.app**.
+Personal portfolio of Sairam Gudiputi, Frontend Engineer. Live at **https://itsairam.netlify.app**.
 
 Built with Next.js 15 (App Router), React 19, Tailwind CSS and Sass, deployed on Netlify.
 
@@ -12,9 +12,9 @@ All content lives in `utils/data/`:
 | --- | --- |
 | `personal-data.js` | Hero, About, contact details, social links, résumé link, meta description |
 | `experience.js` | Experience (newest first) |
-| `skills.js` | Skills marquee (icons are mapped in `utils/skill-image.js`) |
-| `projects-data.js` | Projects (the homepage shows the first four) |
-| `educations.js` | Education and certificates |
+| `skills.js` | Skills marquee and categories (icons are mapped in `utils/skill-image.js`) |
+| `projects-data.js` | Featured projects |
+| `educations.js` | Education |
 
 ## Development
 

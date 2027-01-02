@@ -10,7 +10,7 @@ import "./css/card.scss";
 import "./css/globals.scss";
 const inter = Inter({ subsets: ["latin"] });
 
-const title = `${personalData.name} – ${personalData.designation} (React, TypeScript)`;
+const title = `${personalData.name} – ${personalData.designation} (React, Next.js, TypeScript)`;
 
 // Social images and icons come from the file conventions in app/:
 // opengraph-image.png, twitter-image.png, icon.png, apple-icon.png, favicon.ico.
@@ -26,12 +26,15 @@ export const metadata = {
   creator: personalData.name,
   keywords: [
     personalData.name,
-    "UI Software Engineer",
     "Frontend Engineer",
+    "UI Software Engineer",
     "React",
     "Next.js",
     "TypeScript",
     "Redux Toolkit",
+    "Zustand",
+    "TanStack Query",
+    "Web Accessibility",
     "Portfolio",
   ],
   alternates: { canonical: "/" },
