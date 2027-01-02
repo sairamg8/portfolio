@@ -11,10 +11,10 @@ const Skills = [
   "TypeScript",
   "JavaScript",
   "Redux Toolkit",
-  "Node.js",
-  "Express",
+  "Zustand",
+  "TanStack Query",
   "Tailwind CSS",
-  "Material UI",
+  "Node.js",
   "Jest",
   "Cypress",
 ];

@@ -1,16 +1,22 @@
+import { GiBearFace } from "react-icons/gi";
 import {
   SiAntdesign,
+  SiAxios,
   SiCypress,
   SiExpress,
+  SiFramer,
+  SiGithubactions,
   SiJest,
+  SiRadixui,
+  SiReacthookform,
+  SiReactquery,
   SiRedux,
   SiSass,
+  SiSocketdotio,
   SiTestinglibrary,
-  SiWebpack,
 } from "react-icons/si";
-import bootstrap from "../app/assets/svg/skills/bootstrap.svg";
+import { TbAccessible } from "react-icons/tb";
 import css from "../app/assets/svg/skills/css.svg";
-import figma from "../app/assets/svg/skills/figma.svg";
 import git from "../app/assets/svg/skills/git.svg";
 import html from "../app/assets/svg/skills/html.svg";
 import javascript from "../app/assets/svg/skills/javascript.svg";
@@ -26,8 +32,8 @@ import vitejs from "../app/assets/svg/skills/vitejs.svg";
 
 // Keys are the display names used in utils/data/skills.js.
 const images = {
-  HTML: html,
-  CSS: css,
+  HTML5: html,
+  CSS3: css,
   JavaScript: javascript,
   TypeScript: typescript,
   React: react,
@@ -35,24 +41,30 @@ const images = {
   "Node.js": nodejs,
   "Tailwind CSS": tailwind,
   "Material UI": materialui,
-  Bootstrap: bootstrap,
   MongoDB: mongoDB,
   PostgreSQL: postgresql,
   Vite: vitejs,
   Git: git,
-  Figma: figma,
 };
 
 // Brand icons (react-icons) for skills without an image asset.
 const icons = {
   "Redux Toolkit": { Icon: SiRedux, color: "#764ABC" },
-  Sass: { Icon: SiSass, color: "#CC6699" },
+  Zustand: { Icon: GiBearFace, color: "#D4A373" },
+  "TanStack Query": { Icon: SiReactquery, color: "#FF4154" },
+  "React Hook Form": { Icon: SiReacthookform, color: "#EC5990" },
+  Axios: { Icon: SiAxios, color: "#5A29E4" },
+  WebSockets: { Icon: SiSocketdotio, color: "#FFFFFF" },
+  Shadcn: { Icon: SiRadixui, color: "#FFFFFF" },
   "Ant Design": { Icon: SiAntdesign, color: "#1677FF" },
-  Express: { Icon: SiExpress, color: "#FFFFFF" },
+  Sass: { Icon: SiSass, color: "#CC6699" },
+  "Framer Motion": { Icon: SiFramer, color: "#0055FF" },
   Jest: { Icon: SiJest, color: "#C21325" },
   "Testing Library": { Icon: SiTestinglibrary, color: "#E33332" },
   Cypress: { Icon: SiCypress, color: "#69D3A7" },
-  Webpack: { Icon: SiWebpack, color: "#8DD6F9" },
+  "WCAG 2.1": { Icon: TbAccessible, color: "#16f2b3" },
+  "Express.js": { Icon: SiExpress, color: "#FFFFFF" },
+  "CI/CD": { Icon: SiGithubactions, color: "#2088FF" },
 };
 
 export const skillsImage = (skill) => images[skill];

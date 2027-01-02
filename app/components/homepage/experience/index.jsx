@@ -56,24 +56,43 @@ function Experience() {
                         {experience.duration}
                       </p>
                     </div>
-                    <div className="flex items-center gap-x-8 px-3 py-5">
-                      <div className="text-violet-500  transition-all duration-300 hover:scale-125">
+                    <div className="flex items-start gap-x-6 sm:gap-x-8 px-3 py-5">
+                      <div className="text-violet-500 flex-shrink-0 mt-1 transition-all duration-300 hover:scale-125">
                         <BsPersonWorkspace size={36} />
                       </div>
-                      <div>
-                        <p className="text-base sm:text-xl mb-2 font-medium uppercase">
+                      <div className="min-w-0">
+                        <p className="text-base sm:text-xl mb-1 font-medium uppercase">
                           {experience.title}
                         </p>
-                        <p className="text-sm sm:text-base">
+                        <p className="text-sm sm:text-base text-white">
                           {experience.company}
+                          {experience.location ? (
+                            <span className="text-[#8b98a5]"> · {experience.location}</span>
+                          ) : null}
                         </p>
+                        {experience.projects?.length > 0 && (
+                          <div className="mt-3 space-y-3">
+                            {experience.projects.map((project) => (
+                              <div key={project.name}>
+                                <p className="text-xs sm:text-sm font-medium text-pink-400">
+                                  {project.name}
+                                </p>
+                                <ul className="mt-1.5 list-disc pl-4 space-y-1 text-xs sm:text-sm text-[#d3d8e8]">
+                                  {project.bullets.map((bullet) => (
+                                    <li key={bullet}>{bullet}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                         {experience.summary && (
                           <p className="mt-3 text-xs sm:text-sm text-[#d3d8e8]">
                             {experience.summary}
                           </p>
                         )}
                         {experience.tech?.length > 0 && (
-                          <p className="mt-2 text-xs sm:text-sm text-[#16f2b3]">
+                          <p className="mt-3 text-xs sm:text-sm text-[#16f2b3]">
                             {experience.tech.join(" · ")}
                           </p>
                         )}

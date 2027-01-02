@@ -23,7 +23,17 @@ const personJsonLd = {
     addressCountry: "IN",
   },
   worksFor: { "@type": "Organization", name: experiences[0].company },
-  knowsAbout: ["React", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "Node.js"],
+  knowsAbout: [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "Redux Toolkit",
+    "Zustand",
+    "TanStack Query",
+    "Web Accessibility",
+    "Node.js",
+  ],
   sameAs: [personalData.linkedIn, personalData.github, personalData.stackOverflow],
 };
 
